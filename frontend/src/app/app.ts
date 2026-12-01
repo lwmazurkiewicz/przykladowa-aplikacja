@@ -1,9 +1,10 @@
 import { Component, Signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AdminService } from './common/admin.service';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
-  imports: [RouterModule],
+  imports: [RouterModule, TranslocoPipe],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
