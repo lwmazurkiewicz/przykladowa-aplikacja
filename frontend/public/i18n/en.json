@@ -2,6 +2,9 @@
     "app": {
         "nav": {
             "for-loop": "For loop"
+        },
+        "registration": {
+            "success": "Registration successful"
         }
     }
 }

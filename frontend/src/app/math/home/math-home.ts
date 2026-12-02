@@ -4,9 +4,10 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { Observable } from 'rxjs';
 import { MathService } from '../api/math.service';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
-  imports: [AsyncPipe, FormsModule, RouterLink, RouterOutlet],
+  imports: [AsyncPipe, FormsModule, RouterLink, RouterOutlet, TranslocoPipe],
   selector: 'app-math-home',
   styleUrl: './math-home.scss',
   templateUrl: './math-home.html',

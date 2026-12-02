@@ -1,7 +1,11 @@
 {
     "app": {
         "nav": {
-            "for-loop": "Pętla for"
+            "for-loop": "Pętla for",
+            "for-loop-title": "Pętla for"
+        },
+        "registration": {
+            "success": "Rejestracja powiodła się"
         }
     }
 }

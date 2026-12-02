@@ -8,6 +8,7 @@ import {
   Validators
 } from '@angular/forms';
 import { JsonPipe } from '@angular/common';
+import { TranslocoService } from '@jsverse/transloco';
 
 function forbiddenNameValidator(): ValidatorFn {
   return (
@@ -65,7 +66,7 @@ export class ReactiveFormDemoComponent {
     ]
   });
 
-  constructor(private readonly formBuilder: FormBuilder) {
+  constructor(private readonly transloco: TranslocoService) {
 
     this.form.controls.password.valueChanges.subscribe(
       password => {
@@ -96,5 +97,6 @@ export class ReactiveFormDemoComponent {
     }
 
     console.log(this.form.getRawValue());
+    alert(this.transloco.translate('app.registration.success'));
   }
 }

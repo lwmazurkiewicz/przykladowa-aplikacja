@@ -7,6 +7,7 @@ import { Playground } from './playground/playground';
 import { PipeComponent } from './pipe-component/pipe-component';
 import { ScssDemoComponent } from './scss-demo/scss-demo.component';
 import { ReactiveFormDemoComponent } from './reactive-form-demo/reactive-form-demo';
+import { provideTranslocoScope } from '@jsverse/transloco';
 
 export const routes: Routes = [
     {
@@ -36,6 +37,9 @@ export const routes: Routes = [
     {
         path: 'math',
         component: MathHome,
+        providers: [
+            provideTranslocoScope('math')
+        ],
         children: mathRoutes
     },
     {

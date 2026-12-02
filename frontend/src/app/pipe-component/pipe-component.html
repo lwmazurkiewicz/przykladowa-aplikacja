@@ -25,6 +25,8 @@
           DatePipe
         </div>
         <div class="card-body">
+          {{ currentDate | date }}
+          <br>
           {{ currentDate | date:'dd.MM.yyyy' }}
           <br>
           {{ currentDate | date:'EEEE, d MMMM yyyy' }}
