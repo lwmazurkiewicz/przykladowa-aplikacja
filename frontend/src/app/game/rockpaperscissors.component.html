@@ -1,0 +1,99 @@
+<main class="container py-4" style="max-width: 760px">
+      <h1 class="h3">Papier, kamień, nożyce</h1>
+
+      @if (connection() !== 'connected') {
+        <section class="card p-3 mb-4">
+          <label class="form-label" for="room">Pokój</label>
+          <input id="room" class="form-control mb-3" [ngModel]="roomId()" (ngModelChange)="roomId.set($event)">
+
+          <label class="form-label" for="name">Nazwa gracza</label>
+          <input id="name" class="form-control mb-3" [ngModel]="playerName()" (ngModelChange)="playerName.set($event)">
+
+          <button class="btn btn-primary" (click)="connect()"
+                  [disabled]="connection() === 'connecting' || !canConnect()">
+            {{ connection() === 'connecting' ? 'Łączenie…' : 'Dołącz do gry' }}
+          </button>
+        </section>
+      }
+
+      @if (error()) {
+        <div class="alert alert-danger" role="alert">{{ error() }}</div>
+      }
+
+      @if (state(); as game) {
+        <section class="card shadow-sm">
+          <div class="card-header d-flex justify-content-between">
+            <span>Pokój: <strong>{{ game.room_id }}</strong></span>
+            <span>Runda: <strong>{{ game.round_number }}</strong></span>
+          </div>
+
+          <div class="card-body">
+            <p class="lead">{{ phaseText() }}</p>
+
+            <div class="row g-2 mb-4">
+              @for (player of game.players; track player.id) {
+                <div class="col-12 col-md-6">
+                  <div class="border rounded p-3 h-100"
+                       [class.border-primary]="player.id === game.viewer_id">
+                    <strong>{{ player.name }}</strong>
+                    @if (player.id === game.viewer_id) { <span>(Ty)</span> }
+                    <div class="small mt-2">
+                      {{ player.has_moved ? 'Ruch wybrany' : 'Czeka na ruch' }}
+                    </div>
+                    @if (player.move) {
+                      <div class="fs-4 mt-2">{{ moveLabel(player.move) }}</div>
+                    }
+                    @if (player.wants_rematch !== null) {
+                      <div class="small mt-2">
+                        Rewanż: {{ player.wants_rematch ? 'tak' : 'nie' }}
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+
+            @if (game.phase === 'playing') {
+              <div class="d-grid gap-2 d-md-flex" aria-label="Wybierz ruch">
+                <button class="btn btn-outline-secondary flex-fill"
+                        (click)="play('rock')" [disabled]="hasMoved()">
+                  Kamień
+                </button>
+                <button class="btn btn-outline-secondary flex-fill"
+                        (click)="play('paper')" [disabled]="hasMoved()">
+                  Papier
+                </button>
+                <button class="btn btn-outline-secondary flex-fill"
+                        (click)="play('scissors')" [disabled]="hasMoved()">
+                  Nożyce
+                </button>
+              </div>
+            }
+
+            @if (game.result) {
+              <div class="alert alert-info mt-4" role="status">
+                {{ game.result.message }}
+              </div>
+            }
+
+            @if (game.phase === 'round_finished' || game.phase === 'rematch_vote') {
+              <fieldset class="mt-3" [disabled]="myRematchVote() !== null">
+                <legend class="h5">Czy chcesz zagrać jeszcze raz?</legend>
+                <button class="btn btn-success me-2" (click)="voteRematch(true)">
+                  Tak
+                </button>
+                <button class="btn btn-outline-danger" (click)="voteRematch(false)">
+                  Nie
+                </button>
+              </fieldset>
+            }
+
+            @if (game.phase === 'finished') {
+              <button class="btn btn-secondary mt-3" (click)="leave()">
+                Zakończ
+              </button>
+            }
+          </div>
+        </section>
+      }
+    </main>

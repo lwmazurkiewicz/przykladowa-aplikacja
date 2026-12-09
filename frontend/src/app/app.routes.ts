@@ -8,6 +8,7 @@ import { PipeComponent } from './pipe-component/pipe-component';
 import { ScssDemoComponent } from './scss-demo/scss-demo.component';
 import { ReactiveFormDemoComponent } from './reactive-form-demo/reactive-form-demo';
 import { provideTranslocoScope } from '@jsverse/transloco';
+import { RockPaperScissorsComponent } from './game/rockpaperscissors.component';
 
 export const routes: Routes = [
     {
@@ -33,6 +34,10 @@ export const routes: Routes = [
     {
         path: 'playground',
         component: Playground
+    },
+    {
+        path: 'game',
+        component: RockPaperScissorsComponent
     },
     {
         path: 'math',
